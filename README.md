@@ -4,10 +4,10 @@ Group 5 repository for Health Data Science course
 # Project title
 
 ## Group members
-- Ditte 
-- Freja 
-- Katrine
-- Maria
+- Ditte Feldt Jørgensen
+- Freja Kyndesen
+- Katrine Gaarde
+- Maria Henriksen
 
 ## Project topic
 To be decided
