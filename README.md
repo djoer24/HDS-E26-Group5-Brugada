@@ -1,7 +1,8 @@
-# HDS-F26-Group5-ProjectName
+# HDS-F26-Group5-Brugada-HUCA
 Group 5 repository for Health Data Science course
 
 # Project title
+Brugada-HUCA: 12-Lead ECG Recordings for the Study of Brugada Syndrome
 
 ## Group members
 - Ditte Feldt Jørgensen
@@ -10,10 +11,10 @@ Group 5 repository for Health Data Science course
 - Maria Henriksen
 
 ## Project topic
-To be decided
+Brugada-HUCA: 12-Lead ECG Recordings for the Study of Brugada Syndrome
 
 ## Dataset
-To be decided
+From PhysioNet Database: https://physionet.org/content/brugada-huca/1.0.0/
 
 ## Project status
-Repository created in Lecture 1.
+Work in progress
