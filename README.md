@@ -16,5 +16,8 @@ Brugada-HUCA: 12-Lead ECG Recordings for the Study of Brugada Syndrome
 ## Dataset
 From PhysioNet Database: https://physionet.org/content/brugada-huca/1.0.0/
 
+## Citations
+Costa Cortez, N., & Garcia Iglesias, D. (2026). Brugada-HUCA: 12-Lead ECG Recordings for the Study of Brugada Syndrome (version 1.0.0). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/0m2w-dy83
+
 ## Project status
 Work in progress
