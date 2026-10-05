@@ -62,6 +62,20 @@ The test can be revised in the file: "Testing the content of the dataset.ipynb",
 - Test that the data exist.
 - Testing the content of the header for the first record
 
+### Selection of subjects
+The dataset contains 363 subjects total, including the 76 who are diagnosed with Brugada syndrome. 
+For the following analysis we select a smaller amount of subjects, so that the number of diagnosed patients match the number of non-diagnosed patients. 
+
+This is done in the file: "Selection of subjects.ipynb"
+
+It was found that a few subjects were labelled with brugada=2, which is not described in the dataset description. 
+We therefore only work with the two valid labels given by the metadata file: 
+<img width="546" height="40" alt="image" src="https://github.com/user-attachments/assets/f42ffad0-6ebe-4ddd-b329-8d1fe2e88391" />
+
+The diagnosed subjects were consequently narrowed down to only those labelled brugada=1. The number of non-Brugada subjects was then matched to the number of Brugada subjects by randomly undersampling the non-Brugada class.
+
+The final dataset consists of 138 subjects, with an equal distribution between diagnosed and non-diagnosed subjects (50/50).
+
 
 
 
