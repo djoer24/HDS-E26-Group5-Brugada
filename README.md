@@ -54,6 +54,14 @@ Required packages in pyhton to work with the data:
 
 <img width="146" height="62" alt="image" src="https://github.com/user-attachments/assets/323edb2d-09b6-4621-9496-bf0ba498e2e9" />
 
+### Testing the content of the dataset
+We have tested the content of the dataset before beginning a full data analysis. The purpose of this is, that we verify the channels, the units and the number of records, and comparing this to the known informations about the dataset, as descriped above. 
+
+The test can be revised in the file: "Testing the content of the dataset.ipynb", and contains the following steps:
+- Importing packages
+- Test that the data exist.
+- Testing the content of the header for the first record
+
 
 
 
