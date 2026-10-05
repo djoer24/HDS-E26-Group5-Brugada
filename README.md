@@ -49,6 +49,13 @@ The data and signal quality have been verified prior to dataset release, but hav
 
 # Group data analysis
 
+### Setup in python
+Required packages in pyhton to work with the data: 
+
+import wfdb
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
 
 
 
