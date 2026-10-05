@@ -52,10 +52,7 @@ The data and signal quality have been verified prior to dataset release, but hav
 ### Setup in python
 Required packages in pyhton to work with the data: 
 
-import wfdb
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
+<img width="146" height="62" alt="image" src="https://github.com/user-attachments/assets/323edb2d-09b6-4621-9496-bf0ba498e2e9" />
 
 
 
