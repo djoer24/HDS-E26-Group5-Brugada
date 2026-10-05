@@ -53,7 +53,8 @@ The data and signal quality have been verified prior to dataset release, but hav
 Required packages in pyhton to work with the data: 
 - numpy as np
 - pandas as pd
-- matplotlib
+- wfdb
+- matplotlib.pyplot as plt
 - scipy.signal
 
 ### Testing the content of the dataset
