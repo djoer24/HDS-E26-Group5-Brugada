@@ -55,7 +55,7 @@ Required packages in pyhton to work with the data:
 - pandas as pd
 - wfdb
 - matplotlib.pyplot as plt
-- scipy.signal
+- scipy.signal (including: butter, sosfiltfilt, filtfilt, iirnotch, resample_poly)
 
 ### Testing the content of the dataset
 We have tested the content of the dataset before beginning a full data analysis. The purpose of this is, that we verify the channels, the units and the number of records, and comparing this to the known informations about the dataset, as descriped above. 
