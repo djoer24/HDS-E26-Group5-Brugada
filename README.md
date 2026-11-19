@@ -178,7 +178,20 @@ Furthermore, NeuroKit does not extract the S-offset as part of its feature extra
 
 Due to these two limitations, we decided to redirect our analysis towards R-peak detection and analysis instead.
 
-## 10. 
+## 10. R-peak analysis
+
+
+
+## 11. Splitting the dataset into train and test
+
+
+
+
+
+
+
+
+
 
 
 
