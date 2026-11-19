@@ -88,7 +88,7 @@ The data analysis will present the following steps:
 9. Redirecting to R-peak analysis
 
 ## 1. Setup in python
-Required packages in pyhton to work with the data: 
+Required packages to import in python: 
 - import wfdb
 - import numpy as np
 - import pandas as pd
