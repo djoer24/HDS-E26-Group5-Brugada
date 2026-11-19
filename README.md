@@ -144,7 +144,7 @@ This results in 19 extracted features, which are:
 We then do the same for the whole dataset. 
 
 ### 7.1 Saving as CSV
-This process can take a long time, especially if the connectino to Physionet is slow. 
+Running the ecg_process  can take a long time, especially if the connection to Physionet is slow. 
 We therefore save each signal_processing in a CVS file on our computer, which then enable us to import each file insted of having to run the code each time. 
 
 When running the document for the first time, it will create a folder called "feature_tables" and it will be located in the same location as the document with the code. When downloading the code from thsi repository, the CSV part will run. It is therefore important, that you out-comment this part of the code, if you run the document a second time. 
