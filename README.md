@@ -43,7 +43,7 @@ The labels used in the dataset are patient_id, basal_pattern, sudden_death and b
 
 Diagnostic labeling of the subjects was performed by an expert electrophysiologist with clinical experience in the diagnosis and management of Brugada syndrome. 
 
-## Preprocessing
+# Preprocessing
 The data and signal quality have been verified prior to dataset release, but have otherwise not been altered. If the signal quality was bad, the data of the subject has been excluded. Therefore the 363 subjects have been accepted into the dataset by Physionet. 
 
 ### Data exploration
@@ -174,29 +174,6 @@ We observed that NeuroKit's peak detection algorithm does not consistently ident
 Furthermore, NeuroKit does not extract the S-offset as part of its feature extraction, making it difficult to accurately define and analyze the ST-segment.
 
 Due to these two limitations, we decided to redirect our analysis towards R-peak detection and analysis instead.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
