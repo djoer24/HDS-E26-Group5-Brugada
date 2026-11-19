@@ -188,14 +188,13 @@ Due to these two limitations, we decided to redirect our analysis towards R-peak
 
 
 
-
-
-
-
-
-
-
-
+Next steps?
+- Making a model
+- Training model
+- Testing
+- Accuracy/precision/specificity/sensitivity
+- Discussion
+- Conclusion
 
 
 
