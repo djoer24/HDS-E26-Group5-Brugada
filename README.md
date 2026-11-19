@@ -138,6 +138,7 @@ The dataset is then updated and now contains a total of 134 records.
 ## 7. Neurokit ECG prosessing
 We load the ECG signal for the first record and processes the signal with the Neurokit ecg_process command. 
 This results in 19 extracted features, which are: 
+
 ['ECG_Raw', 'ECG_Clean', 'ECG_Rate', 'ECG_Quality', 'ECG_R_Peaks', 'ECG_P_Peaks', 'ECG_P_Onsets', 'ECG_P_Offsets', 'ECG_Q_Peaks', 'ECG_R_Onsets', 'ECG_R_Offsets', 'ECG_S_Peaks', 'ECG_T_Peaks', 'ECG_T_Onsets', 'ECG_T_Offsets', 'ECG_Phase_Atrial', 'ECG_Phase_Completion_Atrial', 'ECG_Phase_Ventricular', 'ECG_Phase_Completion_Ventricular']
 
 We then do the same for the whole dataset. 
