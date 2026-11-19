@@ -76,18 +76,16 @@ The data analysis will present the following steps:
 2. Importing the dataset
 3. Building a record manifest
 4. Plotting 12-leads for the first record
-5. Visual inspection of V1, V2, V3 for each record
-6. Inspecting basic quality metrics
-7. Updating the dataset by removing flat signals
-8. Neurokit ECG prosessing
-9.   Saving as CSV
-10.   Imporing feature tables from CSV
-11.   Plot examples
-12. Exploring the ST-segment
-13. Redirecting to R-peak analysis
-14. 
+5. Visual inspection of records and quality metrics
+6. Updating the dataset by removing flat signals
+7. Neurokit ECG prosessing
+7.1 Saving as CSV
+7.2 Importing feature tables from CSV
+7.3 Plot examples
+8. Exploring the ST-segment
+9. Redirecting to R-peak analysis
 
-## Setup in python
+## 1. Setup in python
 Required packages in pyhton to work with the data: 
 - import wfdb
 - import numpy as np
@@ -97,7 +95,7 @@ Required packages in pyhton to work with the data:
 - import os
 - scipy.signal (including: butter, sosfiltfilt, filtfilt, iirnotch, resample_poly)
 
-## Importing the dataset
+## 2. Importing the dataset
 First we import our balanced dataset in the same way as described in the "data selection". 
 
 We then make two variables: RECORDS and DATABASE, which we will use throughout the analysis when importing information from the Physionet database by using the WFDB package. 
@@ -106,13 +104,13 @@ In python it looks like this:
   RECORDS = balanced_dataset ["patient_id"].astype(str).tolist()
   DATABASE = "brugada-huca/1.0.0"
 
-## Building a record manifest
+## 3. Building a record manifest
 We then build a record manifest, so that we obtain overview of the information about each record. This includes the samlingrate, signal length, number of channels, channel names and units. 
 
-## Plotting 12-leads for the first record
+## 4. Plotting 12-leads for the first record
 We plot all 12-leads for the first record in the dataset, to inspect how the data looks. 
 
-## Inspection of each record
+## 5. Visual inspection of records and quality metrics
 Then the V1, V2 and V3 are plotted for all records in the dataset. The purpose of this is to visually inspect the signals. 
 By this visual inspection it is observed, that a few of the records does not obtain 12-seconds of data, and that the signals are flat throughout a large part of the signals.
 
@@ -129,37 +127,37 @@ The two records are:
 - 267630
 - 1230482
 
-## Updating the dataset by removing flat signals
+## 6. Updating the dataset by removing flat signals
 Because we want to obtain a balances dataset, it is relevant to check whether or not the two records are both diagnosed or not. 
 We find that both records have the label brugada==1, which means that both participants are diagnosed with brugada syndrome. 
 We therefore need to remove two records with the label, brugada==0, to otain a balanced dataset. 
 
 The dataset is then updated and now contains a total of 134 records. 
 
-## Neurokit ECG prosessing
+## 7. Neurokit ECG prosessing
 We load the ECG signal for the first record and processes the signal with the Neurokit ecg_process command. 
 This results in 19 extracted features, which are: 
 ['ECG_Raw', 'ECG_Clean', 'ECG_Rate', 'ECG_Quality', 'ECG_R_Peaks', 'ECG_P_Peaks', 'ECG_P_Onsets', 'ECG_P_Offsets', 'ECG_Q_Peaks', 'ECG_R_Onsets', 'ECG_R_Offsets', 'ECG_S_Peaks', 'ECG_T_Peaks', 'ECG_T_Onsets', 'ECG_T_Offsets', 'ECG_Phase_Atrial', 'ECG_Phase_Completion_Atrial', 'ECG_Phase_Ventricular', 'ECG_Phase_Completion_Ventricular']
 
 We then do the same for the whole dataset. 
 
-### Saving as CSV
+### 7.1 Saving as CSV
 This process can take a long time, especially if the connectino to Physionet is slow. 
 We therefore save each signal_processing in a CVS file on our computer, which then enable us to import each file insted of having to run the code each time. 
 
 When running the document for the first time, it will create a folder called "feature_tables" and it will be located in the same location as the document with the code. When downloading the code from thsi repository, the CSV part will run. It is therefore important, that you out-comment this part of the code, if you run the document a second time. 
 It is also decribed in the document, which specific part of code to out-comment. 
 
-### Imporing feature tables from CSV
+### 7.2 Importing feature tables from CSV
 To now use the content of the CVS files, we import the feature_tables back into the document in a variable called "folder". 
 
-### Plot examples
+### 7.3 Plot examples
 To visualize part of the analysis we use two records, that are randomly chosen from the balanced dataset - one for each label. 
 
 Brugada == 1: Record 188981
 Brugada == 0: Record 3037390
 
-## Exploring the ST-segment
+## 8. Exploring the ST-segment
 We plot the Neurokit ecg_plot for each of the two records to see how Neurokit have detected peaks in the signal. 
 
 We know that the ST-segment is interesting to look at when analysing brugada syndrom, which is also presented in the background informatin on the Physionet website. 
@@ -170,12 +168,19 @@ The plots look like this:
 
 <img width="536" height="211" alt="image" src="https://github.com/user-attachments/assets/14e9454f-c8a4-4b48-a341-ad3555ddadb0" />
 
-## Redirecting to R-peak analysis
+## 9. Redirecting to R-peak analysis
 We observed that NeuroKit's peak detection algorithm does not consistently identify the S- and T-peaks across the ECG recordings.
 
 Furthermore, NeuroKit does not extract the S-offset as part of its feature extraction, making it difficult to accurately define and analyze the ST-segment.
 
 Due to these two limitations, we decided to redirect our analysis towards R-peak detection and analysis instead.
+
+## 10. 
+
+
+
+
+
 
 
 
