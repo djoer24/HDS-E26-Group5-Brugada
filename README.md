@@ -1,7 +1,9 @@
-# HDS-F26-Group5-Brugada-HUCA
-Group 5 repository for Health Data Science course
+# Project information
+Course: Health Data Science, E26
+Syddansk Universitet, Tekniske Fakultet
+Sundheds- og Velfærdsteknologi
 
-### Group members
+Group 5, members
 - Ditte Feldt Jørgensen
 - Freja Kyndesen
 - Katrine Gaarde
