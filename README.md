@@ -10,10 +10,10 @@ Group 5 repository for Health Data Science course
 # Project title
 Brugada-HUCA: 12-Lead ECG Recordings for the Study of Brugada Syndrome
 
-## Project topic
-Brugada-HUCA: 12-Lead ECG Recordings for the Study of Brugada Syndrome
+## Research question
+Can ECG signals be used to develop a computational model that identifies Brugada syndrome, and how accurately can the model classify patients compared to the dataset's diagnostic labels? 
 
-### Dataset
+## Dataset
 From PhysioNet Database: https://physionet.org/content/brugada-huca/1.0.0/
 
 ### Citations
@@ -30,44 +30,32 @@ There is a total of 363 subjects, including 76 patients diagnosed with Brugada s
 Wach waveform file consists of 2 standard ECG leads - |, ||, |||, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6, recorded over a 12-second period at a sampling frequency of 100 Hz. 
 Signal amplitudes are expressed in millivolts (mV). 
 
-### What is Brugada syndrome? 
+## What is Brugada syndrome? 
 Brugada syndrome is a rare but potentially fatal cardiac arrythmia. It is characterized by distinctive ECG abnormalities, including a coved-type ST-segment elevation in leads V1-V3 often accompanied by a right bundle branch block pattern. 
 
 <img width="331" height="245" alt="image" src="https://github.com/user-attachments/assets/90b6e96e-ed07-481a-8e28-31d716925ce7" />
 
 [Picture from: https://my.clevelandclinic.org/health/diseases/16813-brugada-syndrome?fbclid=IwY2xjawUwKNFleHRuA2FlbQIxMQBwZG9mA3NydGMGYXBwX2lkATAAAR5VC8Da3CBltA5R7QWF8Is1061kF4L9qD2GSvOHMvS_7dbDp8NGXY5CEF1CdA_aem_1vf2jkmsHK7G2_AuzzVGDQ]
 
-### Labeling
+## Labeling
 The labels used in the dataset are patient_id, basal_pattern, sudden_death and brugada. 
 <img width="560" height="209" alt="image" src="https://github.com/user-attachments/assets/dbe803ad-0045-4768-8461-06c4419ecff4" />
 
 Diagnostic labeling of the subjects was performed by an expert electrophysiologist with clinical experience in the diagnosis and management of Brugada syndrome. 
 
-### Preprocessing
-The data and signal quality have been verified prior to dataset release, but have otherwise not been altered. If the signal quality was bad, the data of the subject has been excluded. Therefore the 363 subjects have been accepted into the dataset. 
+## Preprocessing
+The data and signal quality have been verified prior to dataset release, but have otherwise not been altered. If the signal quality was bad, the data of the subject has been excluded. Therefore the 363 subjects have been accepted into the dataset by Physionet. 
 
-
-# Group data analysis
-
-### Setup in python
-Required packages in pyhton to work with the data: 
-- numpy as np
-- pandas as pd
-- wfdb
-- matplotlib.pyplot as plt
-- scipy.signal (including: butter, sosfiltfilt, filtfilt, iirnotch, resample_poly)
-
-### Testing the content of the dataset
-We have tested the content of the dataset before beginning a full data analysis. The purpose of this is, that we verify the channels, the units and the number of records, and comparing this to the known informations about the dataset, as descriped above. 
+### Data exploration
+Before engaging with the full dataset, we explore what one record actually contains. The purpose of this is, that we verify the channels, the units and the number of records, and comparing this to the known informations about the dataset, as descriped above. 
 
 The test can be revised in the file: "Testing the content of the dataset.ipynb", and contains the following steps:
 - Importing packages
 - Test that the data exist.
 - Testing the content of the header for the first record
 
-### Selection of subjects
-The dataset contains 363 subjects total, including the 76 who are diagnosed with Brugada syndrome. 
-For the following analysis we select a smaller amount of subjects, so that the number of diagnosed patients match the number of non-diagnosed patients. 
+### Data selection
+For this project we want to analyse a balanced dataset including the same amount of diagnosed participants and non-diagnosed participants. 
 
 This is done in the file: "Selection of subjects.ipynb"
 
@@ -77,7 +65,120 @@ We therefore only work with the two valid labels given by the metadata file:
 
 The diagnosed subjects were consequently narrowed down to only those labelled brugada=1. The number of non-Brugada subjects was then matched to the number of Brugada subjects by randomly undersampling the non-Brugada class.
 
-The final dataset consists of 138 subjects, with an equal distribution between diagnosed and non-diagnosed subjects (50/50).
+We therefore include the dataset containing 138 subjects with an equal distribution between diagnosed and non-diagnosed subjects (50/50).
+
+
+# Data analysis
+The data analysis will present the following steps: 
+1. Setup in python
+2. Importing the dataset
+3. Building a record manifest
+4. Plotting 12-leads for the first record
+5. Visual inspection of V1, V2, V3 for each record
+6. Inspecting basic quality metrics
+7. Updating the dataset by removing flat signals
+8. Neurokit ECG prosessing
+9.   Saving as CSV
+10.   Imporing feature tables from CSV
+11.   Plot examples
+12. Exploring the ST-segment
+13. Redirecting to R-peak analysis
+14. 
+
+## Setup in python
+Required packages in pyhton to work with the data: 
+- import wfdb
+- import numpy as np
+- import pandas as pd
+- import matplotlib.pyplot as plt
+- import neurokit2 as nk
+- import os
+- scipy.signal (including: butter, sosfiltfilt, filtfilt, iirnotch, resample_poly)
+
+## Importing the dataset
+First we import our balanced dataset in the same way as described in the "data selection". 
+
+We then make two variables: RECORDS and DATABASE, which we will use throughout the analysis when importing information from the Physionet database by using the WFDB package. 
+
+In python it looks like this: 
+  RECORDS = balanced_dataset ["patient_id"].astype(str).tolist()
+  DATABASE = "brugada-huca/1.0.0"
+
+## Building a record manifest
+We then build a record manifest, so that we obtain overview of the information about each record. This includes the samlingrate, signal length, number of channels, channel names and units. 
+
+## Plotting 12-leads for the first record
+We plot all 12-leads for the first record in the dataset, to inspect how the data looks. 
+
+## Inspection of each record
+Then the V1, V2 and V3 are plotted for all records in the dataset. The purpose of this is to visually inspect the signals. 
+By this visual inspection it is observed, that a few of the records does not obtain 12-seconds of data, and that the signals are flat throughout a large part of the signals.
+
+Common artifacts in physiological signals are: 
+<img width="293" height="121" alt="image" src="https://github.com/user-attachments/assets/ad54076f-5e2b-4dd1-96d2-6f0459c77caf" />
+
+We conclude that it is relevant to look further into the flat signal, why the basic quality metrics are used to assess the flat_fraction. The flat_fraction is a margin for how much of the signal is flat. 
+This was used as a simple signal quality metric to identify and exclude low-quality ECG recordings. A high flat fraction indicates that a large portion of the signal shows little or no variation, which may suggest flatline segments, signal dropouts, or other recording artifacts.
+
+We then inspect the records with a flat_fraction > 0,1, and find that the output is 6 records from the dataset. 
+These 6 records are then once again visually inspected, which results in an exlution of 2 records. 
+
+The two records are: 
+- 267630
+- 1230482
+
+## Updating the dataset by removing flat signals
+Because we want to obtain a balances dataset, it is relevant to check whether or not the two records are both diagnosed or not. 
+We find that both records have the label brugada==1, which means that both participants are diagnosed with brugada syndrome. 
+We therefore need to remove two records with the label, brugada==0, to otain a balanced dataset. 
+
+The dataset is then updated and now contains a total of 134 records. 
+
+## Neurokit ECG prosessing
+We load the ECG signal for the first record and processes the signal with the Neurokit ecg_process command. 
+This results in 19 extracted features, which are: 
+['ECG_Raw', 'ECG_Clean', 'ECG_Rate', 'ECG_Quality', 'ECG_R_Peaks', 'ECG_P_Peaks', 'ECG_P_Onsets', 'ECG_P_Offsets', 'ECG_Q_Peaks', 'ECG_R_Onsets', 'ECG_R_Offsets', 'ECG_S_Peaks', 'ECG_T_Peaks', 'ECG_T_Onsets', 'ECG_T_Offsets', 'ECG_Phase_Atrial', 'ECG_Phase_Completion_Atrial', 'ECG_Phase_Ventricular', 'ECG_Phase_Completion_Ventricular']
+
+We then do the same for the whole dataset. 
+
+### Saving as CSV
+This process can take a long time, especially if the connectino to Physionet is slow. 
+We therefore save each signal_processing in a CVS file on our computer, which then enable us to import each file insted of having to run the code each time. 
+
+When running the document for the first time, it will create a folder called "feature_tables" and it will be located in the same location as the document with the code. When downloading the code from thsi repository, the CSV part will run. It is therefore important, that you out-comment this part of the code, if you run the document a second time. 
+It is also decribed in the document, which specific part of code to out-comment. 
+
+### Imporing feature tables from CSV
+To now use the content of the CVS files, we import the feature_tables back into the document in a variable called "folder". 
+
+### Plot examples
+To visualize part of the analysis we use two records, that are randomly chosen from the balanced dataset - one for each label. 
+
+Brugada == 1: Record 188981
+Brugada == 0: Record 3037390
+
+## Exploring the ST-segment
+We plot the Neurokit ecg_plot for each of the two records to see how Neurokit have detected peaks in the signal. 
+
+We know that the ST-segment is interesting to look at when analysing brugada syndrom, which is also presented in the background informatin on the Physionet website. 
+We use the two records to inspect the S- and T peaks in the signals, and furthermore plot the detected S- and T-peaks for each of the two records, to inspect how Neurokit have done this. 
+
+The plots look like this: 
+<img width="538" height="211" alt="image" src="https://github.com/user-attachments/assets/e58c9280-5013-4a49-be69-a5acaa51f821" />
+
+<img width="536" height="211" alt="image" src="https://github.com/user-attachments/assets/14e9454f-c8a4-4b48-a341-ad3555ddadb0" />
+
+## Redirecting to R-peak analysis
+We observed that NeuroKit's peak detection algorithm does not consistently identify the S- and T-peaks across the ECG recordings.
+
+Furthermore, NeuroKit does not extract the S-offset as part of its feature extraction, making it difficult to accurately define and analyze the ST-segment.
+
+Due to these two limitations, we decided to redirect our analysis towards R-peak detection and analysis instead.
+
+
+
+
+
 
 
 
