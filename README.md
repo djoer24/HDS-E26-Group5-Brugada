@@ -1,6 +1,8 @@
 # Project information
 Course: Health Data Science, E26
+
 Syddansk Universitet, Tekniske Fakultet
+
 Sundheds- og Velfærdsteknologi
 
 Group 5, members
