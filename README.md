@@ -115,6 +115,7 @@ Then the V1, V2 and V3 are plotted for all records in the dataset. The purpose o
 By this visual inspection it is observed, that a few of the records does not obtain 12-seconds of data, and that the signals are flat throughout a large part of the signals.
 
 Common artifacts in physiological signals are: 
+
 <img width="293" height="121" alt="image" src="https://github.com/user-attachments/assets/ad54076f-5e2b-4dd1-96d2-6f0459c77caf" />
 
 We conclude that it is relevant to look further into the flat signal, why the basic quality metrics are used to assess the flat_fraction. The flat_fraction is a margin for how much of the signal is flat. 
@@ -164,6 +165,7 @@ We know that the ST-segment is interesting to look at when analysing brugada syn
 We use the two records to inspect the S- and T peaks in the signals, and furthermore plot the detected S- and T-peaks for each of the two records, to inspect how Neurokit have done this. 
 
 The plots look like this: 
+
 <img width="538" height="211" alt="image" src="https://github.com/user-attachments/assets/e58c9280-5013-4a49-be69-a5acaa51f821" />
 
 <img width="536" height="211" alt="image" src="https://github.com/user-attachments/assets/14e9454f-c8a4-4b48-a341-ad3555ddadb0" />
