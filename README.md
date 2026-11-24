@@ -181,27 +181,127 @@ Furthermore, NeuroKit does not extract the S-offset as part of its feature extra
 Due to these two limitations, we decided to redirect our analysis towards R-peak detection and analysis instead.
 
 ## 10. R-peak analysis
+The R-peak analysis is based on the detected R-peaks found in the Neurokit ecg_processing. 
+The idea is to compare the R-peak aplitude with the baseline of the signals, to inspect whether there is a significant difference between these depending on if the patient is diagnosed with Brugada Syndrome or not. 
 
+The R-peak analysis will present the following steps for each signal: 
+- Detect R-peaks with Neurokit
+- Calculate baseline with "median()"
+- Calculate hights of R-peaks
+- Calculates average hight of R-peaks
+- Creates dataframe with the results
+- Adds "labels" to the dataframe from the metadata
+- Displays dataframe with the features and label for each record id.
 
 
 ## 11. Splitting the dataset into train and test
+The data is split by using the group wise split based on record_id's to ensure that there is no data leakage. For this we need the following features from the feature table "feature_table_R_peak_analysis":
+- Baseline
+- mean_r_peak_amplitude
+- baseline_r_peak
+- n_r_peaks
+
+When performing the group-wise split, we define X as the features used to train the model and y as the dependent variable, which in this case is the label indicating whether the patient has Brugada syndrome (1) or not (0). 
+
+We perform the split with the following inputs: 
+- n_splits = 1
+- test_size = 0,50 
+- random_state=42
+
+This ensures that the split is divided only into training and test, the test size is 50% of the data and random state ensures that the split is reproducable. 
+
+## 12. Making the model
+A Logistic Regression model is implemented using a pipeline consisting of feature standardization and binary classification. The model is trained on the training set and subsequently applied to the test set to predict the probability of each patient having Brugada syndrome. 
+
+The pipeline runs two steps:
+1. It standardizes the features to have a mean of zero and a standard deviation of 1.
+2. Uses a binary classification. For this it is determined that the model must use a maximum of 1000 iterations to train the model.
+
+A classification threshold of 0.50 is applied to convert the predicted probabilities into binary labels.
+
+## 13. Confusion matrix
+Based on the model specifications we display a confusion matrix. 
+
+<img width="343" height="251" alt="image" src="https://github.com/user-attachments/assets/9aab1578-7368-4489-80c9-960fb4d653a9" />
+
+
+## 14. Model evaluation
+We evaluate the model by threshold and by comparison to a decision tree. 
+at 0,45
+### 14.1. Threshold
+The purpose of evaluating the model at threshold is to inspect whether the defined threshold is actually the best choice. 
+
+The model is defined by a threshold at 0.50. 
+
+We test the model at different thresholds, and inspect the results: 
+
+<img width="387" height="133" alt="image" src="https://github.com/user-attachments/assets/08c9281d-873d-4ab7-ab92-0e180c016fa4" />
+
+Based on the results we can see, that at threshold of 0.50, we have exactly the same amount of FP and FN. 
+We also see that at any threshold above 0.50, the FN exceeds the FP, which we want to avoid. Therefore we reject any threshold above 0.5. 
+
+Now we want to inspect the lower thresholds, to see if any of theese would be a better fit. 
+
+We see that 0.30 has a sensitivity of 1, which means that at this threshold, we have zero FN. 
+
+Now we know, that the ideal threshold must be somewhere between 0.30 and 0.50. 
+
+A threshold of 0.30 is good if the goal is to catch ALL diagnosed, since this threshold returns zero FN. 
+
+A threshold of 0.50 is better if the goal is to have an equal distribution between FP and FN, since a large number of FP also contribiutes to extra work for clinicians. 
+The final choosing of a threshold between 0.30 and 0.50 is a tradeoff by choosing what outcome is the most and least preferable in the specific case. 
+
+In relation to Brugada Syndrom, which is a fatal disease, if would be preferable to not mis any cases, why a lower threshold would be ideal. 
+
+### 14.2. ROC curve
+By looking at the ROC curve we can inspect if the model has actually learned anything valuable about the dataset.
+
+For this model the ROC-curve looks like this: 
+
+<img width="379" height="152" alt="image" src="https://github.com/user-attachments/assets/c39ba486-029d-4fe7-87b2-d365f9697c42" />
+
+The area below the curve is 0,653, whereas the perfect model would have had an area = 1. 
+
+A rule of thumb is, that any model with an area above 0,5 has learned something, but in this case, the model is not convincing. 
+
+### 14.3. Decision tree
+We now want to inspect if a decision tree would give a better result. 
+This is done using the "DecisionTreeClassifier". 
+
+We set the maximum depth to 3, to reduce the chance of overfitting the model. If overfitting the model, it can cause the model to not generalize well once testing the data later. 
+
+<img width="794" height="416" alt="image" src="https://github.com/user-attachments/assets/9e45f692-c42a-469c-b3d4-7a3eb6abebec" />
+
+The accuracy of the decision tree comes back at 0,627. 
+
+
+# Discussion
+## Dataset
+Is the dataset big enough? 
+
+
+Incorrect labels
+
+
+Train/test split
+
+## Accuracy in models
+When looking at the accuracy from the logistic regression model and the decisiontree, there is not much of a difference. For the logistic regression model, by evaluation at threshold, we see that the maximum accuracy is 0,612 at a threshold of 0.50. 
+Comparing this to the accuracy of the decision tree, which is 0,627, both models would not be preferable in any clinical context. 
+
+R-peaks i stedet for ST segment. Er R-peaks overhovedet brugbare til at diagnosticere Brugada? Nok ikke
+
+# Conclusion
+
+
+Research question: 
+Can ECG signals be used to develop a computational model that identifies Brugada syndrome, and how accurately can the model classify patients compared to the dataset's diagnostic labels? 
 
 
 
-Next steps?
-- Making a model
-- Training model
-- Testing
-- Accuracy/precision/specificity/sensitivity
-- Discussion
-- Conclusion
 
 
 
 
 
-
-
-## Project status
-Work in progress
 
