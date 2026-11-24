@@ -82,9 +82,9 @@ The data analysis will present the following steps:
 5. Visual inspection of records and quality metrics
 6. Updating the dataset by removing flat signals
 7. Neurokit ECG prosessing
-7.1. Saving as CSV
-7.2. Importing feature tables from CSV
-7.3. Plot examples
+  7.1. Saving as CSV
+  7.2. Importing feature tables from CSV
+  7.3. Plot examples
 8. Exploring the ST-segment
 9. Redirecting to R-peak analysis
 10. R-peak analysis
@@ -92,9 +92,9 @@ The data analysis will present the following steps:
 12. Making the model
 13. Confusion matrix
 14. Model evaluation
-14.1. Threshold
-14.2. ROC-curve
-14.3. Decision tree
+  14.1. Threshold
+  14.2. ROC-curve
+  14.3. Decision tree
 
 ## 1. Setup in python
 Required packages to import in python: 
