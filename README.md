@@ -82,9 +82,6 @@ The data analysis will present the following steps:
 5. Visual inspection of records and quality metrics
 6. Updating the dataset by removing flat signals
 7. Neurokit ECG prosessing
-  7.1. Saving as CSV
-  7.2. Importing feature tables from CSV
-  7.3. Plot examples
 8. Exploring the ST-segment
 9. Redirecting to R-peak analysis
 10. R-peak analysis
@@ -92,19 +89,22 @@ The data analysis will present the following steps:
 12. Making the model
 13. Confusion matrix
 14. Model evaluation
-  14.1. Threshold
-  14.2. ROC-curve
-  14.3. Decision tree
 
 ## 1. Setup in python
 Required packages to import in python: 
-- import wfdb
-- import numpy as np
-- import pandas as pd
-- import matplotlib.pyplot as plt
-- import neurokit2 as nk
-- import os
-- scipy.signal (including: butter, sosfiltfilt, filtfilt, iirnotch, resample_poly)
+
+- wfdb
+- numpy as np
+- pandas as pd
+- matplotlib.pyplot as plt
+- neurokit2 as nk
+- os
+- from sklearn.model_selection import train_test_split, GroupShuffleSplit
+- from sklearn.pipeline import Pipeline
+- from sklearn.preprocessing import StandardScaler
+- from sklearn.linear_model import LogisticRegression
+- from sklearn.tree import (DecisionTreeClassifier, plot_tree)
+- from sklearn.metrics import (accuracy_score,confusion_matrix,ConfusionMatrixDisplay,roc_curve,roc_auc_score)
 
 ## 2. Importing the dataset
 First we import our balanced dataset in the same way as described in the "data selection". 
@@ -116,7 +116,7 @@ In python it looks like this:
   DATABASE = "brugada-huca/1.0.0"
 
 ## 3. Building a record manifest
-We then build a record manifest, so that we obtain overview of the information about each record. This includes the samlingrate, signal length, number of channels, channel names and units. 
+We then build a record manifest, so that we obtain overview of the information about each record. This includes the samplingrate, signal length, number of channels, channel names and units. 
 
 ## 4. Plotting 12-leads for the first record
 We plot all 12-leads for the first record in the dataset, to inspect how the data looks. 
