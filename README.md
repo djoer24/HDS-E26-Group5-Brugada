@@ -227,8 +227,7 @@ Based on the model specifications we display a confusion matrix.
 
 
 ## 14. Model evaluation
-We evaluate the model by threshold and by comparison to a decision tree. 
-at 0,45
+We evaluate the model by threshold and by comparison to a decision tree.
 ### 14.1. Threshold
 The purpose of evaluating the model at threshold is to inspect whether the defined threshold is actually the best choice. 
 
