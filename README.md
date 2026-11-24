@@ -38,7 +38,7 @@ Open access
 The dataset is about the Brugada syndrome, which is a potentially fatal cardiac arrythmia. The data is collected retrospectivley. 
 There is a total of 363 subjects, including 76 patients diagnosed with Brugada syndrome. 
 
-Wach waveform file consists of 2 standard ECG leads - |, ||, |||, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6, recorded over a 12-second period at a sampling frequency of 100 Hz. 
+Each waveform file consists of 2 standard ECG leads - |, ||, |||, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6, recorded over a 12-second period at a sampling frequency of 100 Hz. 
 Signal amplitudes are expressed in millivolts (mV). 
 
 ### Labeling
