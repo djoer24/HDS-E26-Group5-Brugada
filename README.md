@@ -170,6 +170,7 @@ To now use the content of the CVS files, we import the feature_tables back into 
 To visualize part of the analysis we use two records, that are randomly chosen from the balanced dataset - one for each label. 
 
 Brugada == 1: Record 188981
+
 Brugada == 0: Record 3037390
 
 ## 8. Exploring the ST-segment
