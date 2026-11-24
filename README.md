@@ -82,11 +82,26 @@ The data analysis will present the following steps:
 5. Visual inspection of records and quality metrics
 6. Updating the dataset by removing flat signals
 7. Neurokit ECG prosessing
-7.1 Saving as CSV
-7.2 Importing feature tables from CSV
-7.3 Plot examples
+   
+7.1. Saving as CSV
+
+7.2. Importing feature tables from CSV
+
+7.3. Plot examples
+
 8. Exploring the ST-segment
 9. Redirecting to R-peak analysis
+10. R-peak analysis
+11. Splitting the dataset
+12. Making the model
+13. Confusion matrix
+14. Model evaluation
+
+14.1. Threshold
+
+14.2. ROC-curve
+
+14.3. Decision tree
 
 ## 1. Setup in python
 Required packages to import in python: 
@@ -195,7 +210,7 @@ The R-peak analysis will present the following steps for each signal:
 - Displays dataframe with the features and label for each record id.
 
 
-## 11. Splitting the dataset into train and test
+## 11. Splitting the dataset
 The data is split by using the group wise split based on record_id's to ensure that there is no data leakage. For this we need the following features from the feature table "feature_table_R_peak_analysis":
 - Baseline
 - mean_r_peak_amplitude
