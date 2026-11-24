@@ -125,16 +125,16 @@ We conclude that it is relevant to look further into the flat signal, why the ba
 This was used as a simple signal quality metric to identify and exclude low-quality ECG recordings. A high flat fraction indicates that a large portion of the signal shows little or no variation, which may suggest flatline segments, signal dropouts, or other recording artifacts.
 
 We then inspect the records with a flat_fraction > 0,1, and find that the output is 6 records from the dataset. 
-These 6 records are then once again visually inspected, which results in an exlution of 2 records. 
+These 6 records are then once again visually inspected, which results in an exclution of 2 records. 
 
 The two records are: 
 - 267630
 - 1230482
 
 ## 6. Updating the dataset by removing flat signals
-Because we want to obtain a balances dataset, it is relevant to check whether or not the two records are both diagnosed or not. 
+Because we want to obtain a balanced dataset, it is relevant to check whether or not the two records are both diagnosed with Brugada syndrome or not. 
 We find that both records have the label brugada==1, which means that both participants are diagnosed with brugada syndrome. 
-We therefore need to remove two records with the label, brugada==0, to otain a balanced dataset. 
+We therefore need to remove two records with the label, brugada==0, to obtain a balanced dataset. 
 
 The dataset is then updated and now contains a total of 134 records. 
 
@@ -147,11 +147,11 @@ This results in 19 extracted features, which are:
 We then do the same for the whole dataset. 
 
 ### 7.1 Saving as CSV
-Running the ecg_process  can take a long time, especially if the connection to Physionet is slow. 
+Running the ecg_process can take a long time, especially if the connection to Physionet is slow. 
 We therefore save each signal_processing in a CVS file on our computer, which then enable us to import each file insted of having to run the code each time. 
 
-When running the document for the first time, it will create a folder called "feature_tables" and it will be located in the same location as the document with the code. When downloading the code from thsi repository, the CSV part will run. It is therefore important, that you out-comment this part of the code, if you run the document a second time. 
-It is also decribed in the document, which specific part of code to out-comment. 
+When running the document for the first time, it will create a folder called "feature_tables" and it will be located in the same location as the document with the code. When downloading the code from this repository, the CSV part will run. It is therefore important, that you out-comment this part of the code, if you run the document a second time. 
+It is also clearly decribed in the jupytor notebook, which specific part of code to out-comment. 
 
 ### 7.2 Importing feature tables from CSV
 To now use the content of the CVS files, we import the feature_tables back into the document in a variable called "folder". 
