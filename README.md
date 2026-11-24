@@ -205,7 +205,7 @@ The R-peak analysis will present the following steps for each signal:
 
 ## 11. Splitting the dataset
 The data is split by using the group wise split based on record_id's to ensure that there is no data leakage. For this we need the following features from the feature table "feature_table_R_peak_analysis":
-- Baseline
+- baseline
 - mean_r_peak_amplitude
 - baseline_r_peak
 - n_r_peaks
@@ -236,6 +236,7 @@ Based on the model specifications we display a confusion matrix.
 
 ## 14. Model evaluation
 We evaluate the model by threshold and by comparison to a decision tree.
+
 ### 14.1. Threshold
 The purpose of evaluating the model at threshold is to inspect whether the defined threshold is actually the best choice. 
 
@@ -261,7 +262,7 @@ The final choosing of a threshold between 0.30 and 0.50 is a tradeoff by choosin
 
 In relation to Brugada Syndrom, which is a fatal disease, if would be preferable to not mis any cases, why a lower threshold would be ideal. 
 
-### 14.2. ROC curve
+### 14.2. ROC-curve
 By looking at the ROC curve we can inspect if the model has actually learned anything valuable about the dataset.
 
 For this model the ROC-curve looks like this: 
