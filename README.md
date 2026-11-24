@@ -289,12 +289,12 @@ The accuracy of the decision tree comes back at 0,627.
 
 # Discussion
 ## Dataset
-Is the dataset big enough? 
+- Is the dataset big enough?
+- Incorrect labels
+- Versions and updates in the data
+- Data updates and new findings about the number of brugada patients. 
 
-
-Incorrect labels
-
-
+## Analysis
 Train/test split
 
 ## Accuracy in models
@@ -303,10 +303,9 @@ Comparing this to the accuracy of the decision tree, which is 0,627, both models
 
 R-peaks i stedet for ST segment. Er R-peaks overhovedet brugbare til at diagnosticere Brugada? Nok ikke
 
+
 # Conclusion
-
-
-Research question: 
+Make sure to answer research question: 
 Can ECG signals be used to develop a computational model that identifies Brugada syndrome, and how accurately can the model classify patients compared to the dataset's diagnostic labels? 
 
 
