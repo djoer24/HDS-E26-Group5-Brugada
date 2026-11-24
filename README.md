@@ -148,7 +148,7 @@ We therefore need to remove two records with the label, brugada==0, to obtain a 
 
 The dataset is then updated and now contains a total of 134 records. 
 
-## 7. Neurokit ECG prosessing
+## 7. Neurokit ECG processing
 We load the ECG signal for the first record and processes the signal with the Neurokit ecg_process command. 
 This results in 19 extracted features, which are: 
 
