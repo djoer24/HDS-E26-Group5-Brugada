@@ -65,6 +65,7 @@ This is done in the file: "Selection of subjects.ipynb"
 
 It was found that a few subjects were labelled with brugada=2, which is not described in the dataset description. 
 We therefore only work with the two valid labels given by the metadata file: 
+
 <img width="546" height="40" alt="image" src="https://github.com/user-attachments/assets/f42ffad0-6ebe-4ddd-b329-8d1fe2e88391" />
 
 The diagnosed subjects were consequently narrowed down to only those labelled brugada=1. The number of non-Brugada subjects was then matched to the number of Brugada subjects by randomly undersampling the non-Brugada class.
