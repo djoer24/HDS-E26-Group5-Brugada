@@ -301,18 +301,15 @@ This means that our model might find a lot of false positives, that are actually
 
 In retrospect, this is one of the difficulties when working with a very new dataset. 
 
-
-
-
-
 ## Analysis
-Train/test split
+As our final dataset consists of 136 recordings, the data was divided equally between the training and test sets (50/50 split), resulting in 68 recordings being allocated to the training set. It is possible that the model's performance and the resulting outcomes would have differed if a larger proportion of the dataset had been allocated to the training set, as this could potentially have allowed the model to identify more underlying patterns and improve its ability to generalise. 
+
 
 ## Accuracy in models
 When looking at the accuracy from the logistic regression model and the decisiontree, there is not much of a difference. For the logistic regression model, by evaluation at threshold, we see that the maximum accuracy is 0,612 at a threshold of 0.50. 
 Comparing this to the accuracy of the decision tree, which is 0,627, both models would not be preferable in any clinical context. 
 
-R-peaks i stedet for ST segment. Er R-peaks overhovedet brugbare til at diagnosticere Brugada? Nok ikke
+Instead of focusing on the ST-segment, our analysis focused on the R-peaks. However, this choice may have compromised the validity and reliability of our results, as there is currently insufficient scientific evidence to support the use of R-peak characteristics as a diagnostic marker for Brugada syndrome. The ST-segment, particularly its elevation in the right precordial leads, is a well-established feature in the electrocardiographic diagnosis of Brugada syndrome. Therefore, focusing on the R-peaks rather than the ST-segment may have limited the clinical relevance and diagnostic accuracy of our model.
 
 
 # Conclusion
