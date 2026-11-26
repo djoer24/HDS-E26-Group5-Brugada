@@ -294,7 +294,7 @@ The dataset contains a total of 363 records, but the distribution of labels 0 an
 When considering that the purpose of the project is to train a model to be able to diagnose a patient based on an ECG signal, 138 records are not much. Especially when also considering, that the dataset will be split into train and test groups during the proces. 
 
 ## Versions and updates 
-During the project timeline, the dataset was updated, and november 23rd a version 2.0.0 of the dataset was uploaded to Physionet. This was very late in the project duration, why the model was not modified to fit the new version. 
+During the project timeline, the dataset was updated on november 23rd where a version 2.0.0 of the dataset was uploaded to Physionet. This was very late in the project duration, why the model was not modified to fit the new version. 
 The  biggest difference from versino 1.0.0 to version 2.0.0 is that the developers have found, that a lot of the records in version 1.0.0 have been labelled wrong. As is, version 1.0.0 classifies a lot of records as non-brugada participants, when in reality the ECG signal belong to a person diagnosed with brugada syndrome. 
 For our data analysis it means, that our model is training on ECG signals, that are actually "sick", but comparing its result with the label brugada==0. 
 This means that our model might find a lot of false positives, that are actually true positives when knowing the full story. However, we can not definetively conclude that the model finds too many or too few false positives or negatives, because this project have yet to analyse the data in version 2.0.0. Therefore we can only speculate, wheter or not this is actually coherent with the accuracy of the model. 
@@ -313,12 +313,15 @@ Instead of focusing on the ST-segment, our analysis focused on the R-peaks. Howe
 
 
 # Conclusion
-Make sure to answer research question: 
-Can ECG signals be used to develop a computational model that identifies Brugada syndrome, and how accurately can the model classify patients compared to the dataset's diagnostic labels? 
+Based on the findings and the discussion it is concluded, that the current model is not suitable to identify Brugada Syndrome from ECG signals using R-peaks. 
+Based on the ROC-curve, the area under the curve is 0,653. Because this is above 0,5 we can conlclude, that the model have learned a little, but not enough to be applied in a clinical context. 
 
+This conclusion is based on the version 1.0.0 of the data, and it is therefore important to take into consideration, that the model trains on misleading grounds, where ECG signals are labelled wrong. 
 
-### Important
-This repository will not be maintained to accomodate future versions. 
+It could be relevant to further investigate whether or not other features could be used to fit a better model, and to test this on version 2.0.0 with the corrected labels and information. 
+
+## Important
+This repository will not be maintained to accomodate future versions other than 1.0.0.  
 
 
 
