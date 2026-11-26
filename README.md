@@ -134,21 +134,20 @@ Common artifacts in physiological signals are:
 We conclude that it is relevant to look further into the flat signal, why the basic quality metrics are used to assess the flat_fraction. The flat_fraction is a margin for how much of the signal is flat. 
 This was used as a simple signal quality metric to identify and exclude low-quality ECG recordings. A high flat fraction indicates that a large portion of the signal shows little or no variation, which may suggest flatline segments, signal dropouts, or other recording artifacts.
 
-We then inspect the records with a flat_fraction > 0,1, and find that the output is 6 records from the dataset. 
-These 6 records are then once again visually inspected, which results in an exclution of 2 records. 
+We then inspect the records with a flat_fraction > 0,1, and find that the output is 3 records from the dataset. 
+These 3 records are then once again visually inspected, which results in an exclution of 1 records. 
 
 The two records are: 
 - 267630
-- 1230482
 
 ## 6. Updating the dataset by removing flat signals
-Because we want to obtain a balanced dataset, it is relevant to check whether or not the two records are both diagnosed with Brugada syndrome or not. 
-We find that both records have the label brugada==1, which means that both participants are diagnosed with brugada syndrome. 
-We therefore need to remove two records with the label, brugada==0, to obtain a balanced dataset. 
+Because we want to obtain a balanced dataset, it is relevant to check whether or not the flat-signal record are from a participant diagnosed with Brugada syndrome or not. 
+We find that the record have the label brugada==1, which means that the participant is diagnosed with brugada syndrome. 
+We therefore need to remove one record with the label brugada==0, to obtain a balanced dataset. 
 
-The dataset is then updated and now contains a total of 134 records. 
+The dataset is then updated and now contains a total of 136 records. 
 
-## 7. Neurokit ECG processing
+## 7. Neurokit ECG processing 
 We load the ECG signal for the first record and processes the signal with the Neurokit ecg_process command. 
 This results in 19 extracted features, which are: 
 
@@ -288,11 +287,23 @@ The accuracy of the decision tree comes back at 0,627.
 
 
 # Discussion
-## Dataset
-- Is the dataset big enough?
-- Incorrect labels
-- Versions and updates in the data
-- Data updates and new findings about the number of brugada patients. 
+This section discusses the challenges encountered throughout the project and how these influenced the final outcome. 
+
+## Dataset size
+The dataset contains a total of 363 records, but the distribution of labels 0 and 1 are very uneven, with only 76 diagnosed with Brugada Syndrome. In addition to this, some records were labelled with the number 2, which the dataset did not inform about. We therefore had to exclude these records. In order to obtain a balanced dataset we had to reduce the number of record in our analysis to 138 records. 
+When considering that the purpose of the project is to train a model to be able to diagnose a patient based on an ECG signal, 138 records are not much. Especially when also considering, that the dataset will be split into train and test groups during the proces. 
+
+## Versions and updates 
+During the project timeline, the dataset was updated, and november 23rd a version 2.0.0 of the dataset was uploaded to Physionet. This was very late in the project duration, why the model was not modified to fit the new version. 
+The  biggest difference from versino 1.0.0 to version 2.0.0 is that the developers have found, that a lot of the records in version 1.0.0 have been labelled wrong. As is, version 1.0.0 classifies a lot of records as non-brugada participants, when in reality the ECG signal belong to a person diagnosed with brugada syndrome. 
+For our data analysis it means, that our model is training on ECG signals, that are actually "sick", but comparing its result with the label brugada==0. 
+This means that our model might find a lot of false positives, that are actually true positives when knowing the full story. However, we can not definetively conclude that the model finds too many or too few false positives or negatives, because this project have yet to analyse the data in version 2.0.0. Therefore we can only speculate, wheter or not this is actually coherent with the accuracy of the model. 
+
+In retrospect, this is one of the difficulties when working with a very new dataset. 
+
+
+
+
 
 ## Analysis
 Train/test split
@@ -308,6 +319,9 @@ R-peaks i stedet for ST segment. Er R-peaks overhovedet brugbare til at diagnost
 Make sure to answer research question: 
 Can ECG signals be used to develop a computational model that identifies Brugada syndrome, and how accurately can the model classify patients compared to the dataset's diagnostic labels? 
 
+
+### Important
+This repository will not be maintained to accomodate future versions. 
 
 
 
