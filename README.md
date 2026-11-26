@@ -92,6 +92,10 @@ The data analysis will present the following steps:
 13. Confusion matrix
 14. Model evaluation
 
+The documentation of the analysis and results are attatched under the name "Data_analysis.ipynb" in the main branch. This document should be run once to reproduce the results for this project. 
+
+After the first run, one piece of code should be out-commented, due to creating a CVS folder. It is clarified later in the README in section 7.1 and in the jupytor notebook, which specific piece of code this is. 
+
 ## 1. Setup in python
 Required packages to import in python: 
 
