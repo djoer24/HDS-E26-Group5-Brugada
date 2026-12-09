@@ -238,7 +238,7 @@ A classification threshold of 0.50 is applied to convert the predicted probabili
 ## 13. Confusion matrix
 Based on the model specifications we display a confusion matrix. 
 
-<img width="343" height="251" alt="image" src="https://github.com/user-attachments/assets/9aab1578-7368-4489-80c9-960fb4d653a9" />
+<img width="689" height="498" alt="image" src="https://github.com/user-attachments/assets/548fd491-9fab-4627-b236-e2a93df10f85" />
 
 
 ## 14. Model evaluation
