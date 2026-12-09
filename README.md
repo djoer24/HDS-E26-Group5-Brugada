@@ -236,7 +236,7 @@ The pipeline runs two steps:
 A classification threshold of 0.50 is applied to convert the predicted probabilities into binary labels.
 
 ## 13. Confusion matrix
-Based on the model specifications we display a confusion matrix. 
+Based on the model specifications we display the confusion matrix. 
 
 <img width="689" height="498" alt="image" src="https://github.com/user-attachments/assets/548fd491-9fab-4627-b236-e2a93df10f85" />
 
@@ -251,7 +251,7 @@ The model is defined by a threshold at 0.50.
 
 We test the model at different thresholds, and inspect the results: 
 
-<img width="387" height="133" alt="image" src="https://github.com/user-attachments/assets/08c9281d-873d-4ab7-ab92-0e180c016fa4" />
+<img width="759" height="274" alt="image" src="https://github.com/user-attachments/assets/cb39e505-fe75-485b-b4c8-df6094fb479d" />
 
 Based on the results we can see, that at threshold of 0.50, we have exactly the same amount of FP and FN. 
 We also see that at any threshold above 0.50, the FN exceeds the FP, which we want to avoid. Therefore we reject any threshold above 0.5. 
