@@ -325,6 +325,8 @@ This conclusion is based on the version 1.0.0 of the data, and it is therefore i
 
 It could be relevant to further investigate whether or not other features could be used to fit a better model, and to test this on version 2.0.0 with the corrected labels and information. 
 
+Furthermore it could be relevant to evaluate the model at even lower thresholds than 0.30 to inspect if the distribution of FP and FN changes more. 
+
 ## Important
 This repository will not be maintained to accomodate future versions other than 1.0.0.  
 
