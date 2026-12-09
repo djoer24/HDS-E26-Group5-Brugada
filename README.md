@@ -253,30 +253,29 @@ We test the model at different thresholds, and inspect the results:
 
 <img width="759" height="274" alt="image" src="https://github.com/user-attachments/assets/cb39e505-fe75-485b-b4c8-df6094fb479d" />
 
-Based on the results we can see, that at threshold of 0.50, we have exactly the same amount of FP and FN. 
-We also see that at any threshold above 0.50, the FN exceeds the FP, which we want to avoid. Therefore we reject any threshold above 0.5. 
+Based on the results, we can see that at a threshold of 0.40, we have an approximately equal number of FP and FN. We also see that at any investigated threshold above 0.40, the number of FN increases, which we want to avoid. Therefore, we reject the investigated thresholds above 0.40.
 
-Now we want to inspect the lower thresholds, to see if any of theese would be a better fit. 
+We now want to inspect the lower threshold to determine whether it would be a better fit.
 
-We see that 0.30 has a sensitivity of 1, which means that at this threshold, we have zero FN. 
+We see that a threshold of 0.30 has a sensitivity of 0.842, which is the highest sensitivity achieved among the investigated thresholds. However, this threshold still returns 6 FN and 22 FP.
 
-Now we know, that the ideal threshold must be somewhere between 0.30 and 0.50. 
+A threshold of 0.30 is preferable if the goal is to identify as many patients with Brugada syndrome as possible, as this threshold returns the lowest number of FN.
 
-A threshold of 0.30 is good if the goal is to catch ALL diagnosed, since this threshold returns zero FN. 
+A threshold of 0.40 is preferable if the goal is to achieve a more balanced distribution between FP and FN, since a large number of FP also contributes to additional workload for clinicians. Furthermore, this threshold provides the highest overall accuracy.
 
-A threshold of 0.50 is better if the goal is to have an equal distribution between FP and FN, since a large number of FP also contribiutes to extra work for clinicians. 
-The final choosing of a threshold between 0.30 and 0.50 is a tradeoff by choosing what outcome is the most and least preferable in the specific case. 
+The final choice of threshold is therefore a trade-off between sensitivity and specificity, depending on which outcome is considered most and least preferable in the specific case.
 
-In relation to Brugada Syndrom, which is a fatal disease, if would be preferable to not mis any cases, why a lower threshold would be ideal. 
+In relation to Brugada syndrome, which is a potentially life-threatening condition, the consequences of FN are considered more severe than those of FP. It would therefore be preferable to prioritise sensitivity over specificity, making a lower threshold more suitable for this particular case.
 
 ### 14.2. ROC-curve
 By looking at the ROC curve we can inspect if the model has actually learned anything valuable about the dataset.
 
 For this model the ROC-curve looks like this: 
 
-<img width="379" height="152" alt="image" src="https://github.com/user-attachments/assets/c39ba486-029d-4fe7-87b2-d365f9697c42" />
+<img width="1085" height="435" alt="image" src="https://github.com/user-attachments/assets/db363e07-0c73-4153-97a4-074e4452223e" />
 
-The area below the curve is 0,653, whereas the perfect model would have had an area = 1. 
+
+The area below the curve is 0,671, whereas the perfect model would have had an area = 1. 
 
 A rule of thumb is, that any model with an area above 0,5 has learned something, but in this case, the model is not convincing. 
 
@@ -286,9 +285,10 @@ This is done using the "DecisionTreeClassifier".
 
 We set the maximum depth to 3, to reduce the chance of overfitting the model. If overfitting the model, it can cause the model to not generalize well once testing the data later. 
 
-<img width="794" height="416" alt="image" src="https://github.com/user-attachments/assets/9e45f692-c42a-469c-b3d4-7a3eb6abebec" />
 
-The accuracy of the decision tree comes back at 0,627. 
+<img width="1550" height="824" alt="image" src="https://github.com/user-attachments/assets/6299067b-ccb3-4655-aaeb-6d7a0c069653" />
+
+The accuracy of the decision tree comes back at 0,603. 
 
 
 # Discussion
@@ -311,15 +311,15 @@ As our final dataset consists of 136 recordings, the data was divided equally be
 
 
 ## Accuracy in models
-When looking at the accuracy from the logistic regression model and the decisiontree, there is not much of a difference. For the logistic regression model, by evaluation at threshold, we see that the maximum accuracy is 0,612 at a threshold of 0.50. 
-Comparing this to the accuracy of the decision tree, which is 0,627, both models would not be preferable in any clinical context. 
+When looking at the accuracy from the logistic regression model and the decisiontree, there is not much of a difference. For the logistic regression model, by evaluation at threshold, we see that the maximum accuracy is 0,647 at a threshold of 0.40. 
+Comparing this to the accuracy of the decision tree, which is 0,603, both models would not be preferable in any clinical context. 
 
 Instead of focusing on the ST-segment, our analysis focused on the R-peaks. However, this choice may have compromised the validity and reliability of our results, as there is currently insufficient scientific evidence to support the use of R-peak characteristics as a diagnostic marker for Brugada syndrome. The ST-segment, particularly its elevation in the right precordial leads, is a well-established feature in the electrocardiographic diagnosis of Brugada syndrome. Therefore, focusing on the R-peaks rather than the ST-segment may have limited the clinical relevance and diagnostic accuracy of our model.
 
 
 # Conclusion
 Based on the findings and the discussion it is concluded, that the current model is not suitable to identify Brugada Syndrome from ECG signals using R-peaks. 
-Based on the ROC-curve, the area under the curve is 0,653. Because this is above 0,5 we can conlclude, that the model have learned a little, but not enough to be applied in a clinical context. 
+Based on the ROC-curve, the area under the curve is 0,671. Because this is above 0,5 we can conlclude, that the model have learned a little, but not enough to be applied in a clinical context. 
 
 This conclusion is based on the version 1.0.0 of the data, and it is therefore important to take into consideration, that the model trains on misleading grounds, where ECG signals are labelled wrong. 
 
