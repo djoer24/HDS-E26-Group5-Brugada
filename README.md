@@ -142,7 +142,7 @@ This was used as a simple signal quality metric to identify and exclude low-qual
 We then inspect the records with a flat_fraction > 0,1, and find that the output is 3 records from the dataset. 
 These 3 records are then once again visually inspected, which results in an exclution of 1 records. 
 
-The two records are: 
+The record is: 
 - 267630
 
 ## 6. Updating the dataset by removing flat signals
